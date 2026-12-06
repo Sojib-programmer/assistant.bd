@@ -1,6 +1,6 @@
 # 🧠 assistant.bd
 
-[![CI](https://github.com/Sojib-programmer/assistant.bd/actions/workflows/ci.yml/badge.svg)](https://github.com/c7sqhzb45q-prog/assistant.bd/actions/workflows/ci.yml)
+[![CI](https://github.com/Sojib-programmer/assistant.bd/actions/workflows/ci.yml/badge.svg)](https://github.com/Sojib-programmer/assistant.bd/actions/workflows/ci.yml)
 
 Open-source AI automation platform for businesses — web app, API gateway and AI orchestrator in one TypeScript monorepo, built in Bangladesh.
 
