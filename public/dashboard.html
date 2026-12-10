@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — Assistant.bd pilot</title><link rel="stylesheet" href="/styles.css"></head><body>
+<header><div class="wrap"><nav aria-label="Dashboard"><a class="brand" href="/">Assistant.bd</a><a href="/dashboard">Overview</a><a href="#inbox">Inbox</a><a href="#knowledge">Knowledge</a><a href="#templates">Templates</a><a href="#analytics">Analytics</a><a href="#followups">Follow-ups</a><a href="#settings">Settings</a><a href="/docs">Docs</a></nav></div></header>
+<main class="wrap"><h1>User dashboard · ড্যাশবোর্ড</h1>
+<p class="muted">Pilot dashboard. No fake data: sections stay empty until your business is onboarded and management APIs are enabled with your own API key. Supabase and Bedrock are flag-off; readiness is shown honestly below.</p>
+<section id="overview"><h2>Overview</h2><div id="status" class="empty">Loading pilot status…</div></section>
+<section id="inbox"><h2>Inbox · ইনবক্স</h2><div id="inbox-body" class="empty">No conversations loaded. Connect with your business ID and API key in Settings; the pilot API fails closed without them.</div></section>
+<section id="knowledge"><h2>Knowledge review</h2><div id="knowledge-body" class="empty">No knowledge loaded. Extracted items must be reviewed and approved before the agent can answer from them.</div></section>
+<section id="templates"><h2>Templates</h2><div id="templates-body" class="empty">Loading mini templates…</div></section>
+<section id="analytics"><h2>Analytics</h2><div id="analytics-body" class="empty">No metrics yet. Real conversations only — nothing is invented here.</div></section>
+<section id="followups"><h2>Follow-ups</h2><div id="followups-body" class="empty">No follow-ups scheduled. Presets: no reply 1h, no reply 24h, quote 3d, satisfaction 7d.</div></section>
+<section id="settings"><h2>Settings / API key</h2>
+<p class="muted">Your API key stays in this page’s memory only — it is not stored, shown, or sent anywhere except as the <code>x-api-key</code> header to Assistant.bd management APIs. Leave blank to stay fail-closed.</p>
+<label for="businessId">Business ID</label><input id="businessId" autocomplete="off" placeholder="Issued during onboarding">
+<label for="apiKey">API key</label><input id="apiKey" type="password" autocomplete="off" placeholder="Never share this key">
+<button class="btn" id="connect" type="button">Connect</button> <button class="btn alt" id="disconnect" type="button">Disconnect</button>
+<pre id="settings-out" aria-live="polite"></pre></section>
+</main><footer><div class="wrap"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/help">Help</a></div></footer>
+<script src="/app.js"></script></body></html>

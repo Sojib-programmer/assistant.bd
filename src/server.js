@@ -69,10 +69,11 @@ export function createServer(config=loadConfig(),activeStore=store,activePilot=p
     if(url.pathname==="/api/followups/due"&&req.method==="GET")return send(200,dueFollowups(activeStore,new Date(),q.get("businessId")));
     return send(404,{error:"not found"});}
    if(req.method!=="GET")return send(405,{error:"method not allowed"});
-   const file=url.pathname==="/"?"index.html":decodeURIComponent(url.pathname.slice(1));
+   let file=url.pathname==="/"?"index.html":decodeURIComponent(url.pathname.slice(1));
+   if(!path.extname(file))file+=".html";
    const fp=path.resolve(pub,file);
    if((fp===pub||fp.startsWith(pub+path.sep))&&fs.existsSync(fp)&&fs.statSync(fp).isFile()){
-    res.writeHead(200,{...SECURITY_HEADERS,"content-type":file.endsWith(".js")?"text/javascript":"text/html"});
+    res.writeHead(200,{...SECURITY_HEADERS,"content-type":file.endsWith(".js")?"text/javascript":file.endsWith(".css")?"text/css":"text/html"});
     return res.end(fs.readFileSync(fp));}
    return send(404,{error:"not found"});
   }catch(e){return send(e.status||400,{error:e.message});}});
