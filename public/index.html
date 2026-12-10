@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>assistant.bd — Customer support for businesses</title>
+<style>body{font-family:system-ui;margin:0;background:#f6f7f9;color:#111}main{max-width:1000px;margin:auto;padding:32px}section{background:#fff;border-radius:16px;padding:20px;margin:16px 0}button{background:#111;color:#fff;border:0;padding:10px 16px;border-radius:10px}input,textarea,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}}</style></head>
+<body><main><h1>assistant.bd</h1><p>Lightweight customer support for businesses: chat widget, shared inbox, AI support/sales agent, human handoff, preset follow-ups and rule-based execution.</p>
+<div class="grid"><section><h2>Try the widget</h2><input id="customer" value="Guest"><select id="channel"></select><textarea id="text" placeholder="Ask about price, opening hours, refund, or ask for a human"></textarea><button id="send">Send</button><pre id="out"></pre></section>
+<section><h2>Shared inbox</h2><button id="refresh">Refresh inbox</button><pre id="inbox"></pre><h3>Analytics</h3><pre id="analytics"></pre></section></div>
+<section><h2>Website-to-AI onboarding (DropShop pilot)</h2><input id="url" value="https://dropshop.bd"><button id="crawl">Crawl + extract knowledge for review</button><p>Extracted knowledge stays pending until owner approves. AI answers only from approved knowledge with source.</p></section>
+<section><h2>Channels & integrations</h2><p id="meta"></p><p>Integrations are scaffolded until proven live. AWS Bedrock/API direction, privacy and your own rules.</p></section>
+</main><script src="/widget.js"></script></body></html>
