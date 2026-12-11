@@ -1,19 +1,42 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dashboard — Assistant.bd pilot</title><link rel="stylesheet" href="/styles.css"></head><body>
-<header><div class="wrap"><nav aria-label="Dashboard"><a class="brand" href="/">Assistant.bd</a><a href="/dashboard">Overview</a><a href="#inbox">Inbox</a><a href="#knowledge">Knowledge</a><a href="#templates">Templates</a><a href="#analytics">Analytics</a><a href="#followups">Follow-ups</a><a href="#settings">Settings</a><a href="/docs">Docs</a></nav></div></header>
-<main class="wrap"><h1>User dashboard · ড্যাশবোর্ড</h1>
-<p class="muted">Pilot dashboard. No fake data: sections stay empty until your business is onboarded and management APIs are enabled with your own API key. Supabase and Bedrock are flag-off; readiness is shown honestly below.</p>
+<a class="skip" href="#main">Skip to dashboard</a>
+<div class="shell">
+<aside class="sidebar" aria-label="Workspace">
+<a class="brand" href="/">Assistant.bd</a>
+<p class="muted">Support command center<br>সাপোর্ট কমান্ড সেন্টার</p>
+<nav aria-label="Dashboard">
+<a href="#overview">Home · হোম</a><a href="#command">Command · কমান্ড</a><a href="#inbox">Inbox · ইনবক্স</a>
+<a href="#knowledge">Knowledge approvals</a><a href="#templates">Templates</a><a href="#analytics">Analytics</a>
+<a href="#followups">Tasks &amp; Follow-ups</a><a href="#settings">Settings</a><a href="/docs">Docs</a>
+</nav>
+<p class="pill">Pilot · fail-closed</p>
+</aside>
+<main class="wrap main" id="main"><h1>User dashboard · ড্যাশবোর্ড</h1>
+<p class="muted">Customized command-center patterns from my.assistant.bd, rebuilt for Assistant.bd support/sales. No fake data: sections stay empty until your business is onboarded and management APIs are enabled with your own API key. Supabase and Bedrock are flag-off; readiness is shown honestly below.</p>
+<section id="command"><h2>Command · দ্রুত কাজ</h2>
+<label for="command-input">Jump to a workspace area</label>
+<input id="command-input" list="commands" placeholder="Type inbox, knowledge, templates, analytics, follow-ups, settings" autocomplete="off">
+<datalist id="commands"><option value="inbox"></option><option value="knowledge"></option><option value="templates"></option><option value="analytics"></option><option value="followups"></option><option value="settings"></option></datalist>
+<button class="btn" id="command-go" type="button">Go</button>
+<div class="grid" aria-label="Quick actions">
+<a class="card action" href="#inbox"><strong>Review inbox</strong><span>Human handoff queue</span></a>
+<a class="card action" href="#knowledge"><strong>Approve knowledge</strong><span>Nothing answers before approval</span></a>
+<a class="card action" href="#followups"><strong>Check follow-ups</strong><span>Preset tasks, real due items only</span></a>
+<a class="card action" href="#templates"><strong>Mini templates</strong><span>Shop, fashion, food, resale, support</span></a>
+</div></section>
 <section id="overview"><h2>Overview</h2><div id="status" class="empty">Loading pilot status…</div></section>
 <section id="inbox"><h2>Inbox · ইনবক্স</h2><div id="inbox-body" class="empty">No conversations loaded. Connect with your business ID and API key in Settings; the pilot API fails closed without them.</div></section>
-<section id="knowledge"><h2>Knowledge review</h2><div id="knowledge-body" class="empty">No knowledge loaded. Extracted items must be reviewed and approved before the agent can answer from them.</div></section>
+<section id="knowledge"><h2>Knowledge review · অনুমোদন</h2><p class="muted">Approval queue pattern: pending knowledge must be approved before the agent can answer from it. Denied or unapproved items never answer customers.</p><div id="knowledge-body" class="empty">No knowledge loaded.</div></section>
 <section id="templates"><h2>Templates</h2><div id="templates-body" class="empty">Loading mini templates…</div></section>
 <section id="analytics"><h2>Analytics</h2><div id="analytics-body" class="empty">No metrics yet. Real conversations only — nothing is invented here.</div></section>
-<section id="followups"><h2>Follow-ups</h2><div id="followups-body" class="empty">No follow-ups scheduled. Presets: no reply 1h, no reply 24h, quote 3d, satisfaction 7d.</div></section>
+<section id="followups"><h2>Tasks &amp; Follow-ups</h2><p class="muted">Task queue pattern with honest empty state. Presets: no reply 1h, no reply 24h, quote 3d, satisfaction 7d.</p><div id="followups-body" class="empty">No follow-ups scheduled.</div></section>
 <section id="settings"><h2>Settings / API key</h2>
 <p class="muted">Your API key stays in this page’s memory only — it is not stored, shown, or sent anywhere except as the <code>x-api-key</code> header to Assistant.bd management APIs. Leave blank to stay fail-closed.</p>
 <label for="businessId">Business ID</label><input id="businessId" autocomplete="off" placeholder="Issued during onboarding">
 <label for="apiKey">API key</label><input id="apiKey" type="password" autocomplete="off" placeholder="Never share this key">
 <button class="btn" id="connect" type="button">Connect</button> <button class="btn alt" id="disconnect" type="button">Disconnect</button>
 <pre id="settings-out" aria-live="polite"></pre></section>
-</main><footer><div class="wrap"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/help">Help</a></div></footer>
+<footer><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/help">Help</a> · <a href="https://my.assistant.bd">my.assistant.bd</a></footer>
+</main></div>
 <script src="/app.js"></script></body></html>

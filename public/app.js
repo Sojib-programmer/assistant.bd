@@ -12,6 +12,12 @@
   });
 
   if (!$("#status")) return;
+  const commandGo = $("#command-go");
+  if (commandGo) commandGo.addEventListener("click", () => {
+    const target = $("#command-input").value.trim().toLowerCase();
+    const allowed = ["inbox", "knowledge", "templates", "analytics", "followups", "settings", "overview", "command"];
+    if (allowed.includes(target)) document.getElementById(target).scrollIntoView({ behavior: "smooth" });
+  });
   let apiKey = "";
   const renderList = (el, items, empty) => {
     el.innerHTML = items && items.length

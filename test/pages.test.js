@@ -18,8 +18,9 @@ test("public pages + dashboard exist, honest pilot, no fake claims",()=>{
   assert.doesNotMatch(html,/৳\s?\d|\$\d+\/month|trusted by \d|uptime 99/i,route);
  }
  const dash=fs.readFileSync("public/dashboard.html","utf8");
- for(const s of ["Overview","Inbox","Knowledge review","Templates","Analytics","Follow-ups","Settings / API key","No fake data"])
+ for(const s of ["Overview","Inbox","Knowledge review","Templates","Analytics","Follow-ups","Settings / API key","No fake data","Support command center","Command","Approval queue","Task queue","my.assistant.bd"])
   assert.match(dash,new RegExp(s.replace("/","\\/")));
+ assert.doesNotMatch(dash,/Stripe|Shopify|Slack|Gmail|Paddle|Telnyx|Vapi/i);
  const app=fs.readFileSync("public/app.js","utf8");
  assert.doesNotMatch(app,/localStorage|sessionStorage/);
  assert.match(app,/x-api-key/);
