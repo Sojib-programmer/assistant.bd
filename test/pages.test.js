@@ -8,7 +8,7 @@ const PAGES={ "/":"AI Customer Support, Trained on Your Business",
  "/features":"Features","/templates":"Mini lightweight templates",
  "/pricing":"request access","/docs":"Widget embed","/help":"Help",
  "/privacy":"Privacy","/terms":"Terms","/contact":"Contact",
- "/login":"Log in","/signup":"Request pilot access","/dashboard":"User dashboard" };
+ "/form":"Onboarding form","/login":"Log in","/signup":"Request pilot access","/dashboard":"User dashboard" };
 
 test("public pages + dashboard exist, honest pilot, no fake claims",()=>{
  for(const [route,title] of Object.entries(PAGES)){
@@ -18,7 +18,7 @@ test("public pages + dashboard exist, honest pilot, no fake claims",()=>{
   assert.doesNotMatch(html,/৳\s?\d|\$\d+\/month|trusted by \d|uptime 99/i,route);
  }
  const dash=fs.readFileSync("public/dashboard.html","utf8");
- for(const s of ["Overview","Inbox","Knowledge review","Templates","Analytics","Follow-ups","Settings / API key","No fake data","Support command center","Command","Approval queue","Task queue","my.assistant.bd"])
+ for(const s of ["Overview","Inbox","Knowledge review","Templates","Analytics","Follow-ups","Settings / API key","Forms &amp; responses","/form","No fake data","Support command center","Command","Approval queue","Task queue","my.assistant.bd"])
   assert.match(dash,new RegExp(s.replace("/","\\/")));
  assert.doesNotMatch(dash,/Stripe|Shopify|Slack|Gmail|Paddle|Telnyx|Vapi/i);
  const app=fs.readFileSync("public/app.js","utf8");

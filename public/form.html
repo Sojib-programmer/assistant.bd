@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onboarding form — Assistant.bd</title><meta name="description" content="One question at a time: tell Assistant.bd about your business, channels and support volume.">
+<link rel="stylesheet" href="/styles.css"></head><body>
+<a class="skip" href="#main">Skip to form</a>
+<header><div class="wrap"><nav aria-label="Main"><a class="brand" href="/">Assistant.bd</a><a href="/features">Features</a><a href="/templates">Templates</a><a href="/dashboard">Dashboard</a><a href="/help">Help</a></nav></div></header>
+<main id="main" class="wrap form-wrap">
+<p class="pill">Form service · ফর্ম সার্ভিস</p>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+<p class="muted" id="step-label" aria-live="polite"></p>
+<form id="typeform" novalidate>
+<section class="q" data-q><h1>What is your business name? <span class="muted">আপনার ব্যবসার নাম?</span></h1>
+<label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required maxlength="120" placeholder="e.g. Your Shop BD"></section>
+<section class="q" data-q hidden><h1>Your website?</h1>
+<label for="website">Website URL</label><input id="website" name="website" type="url" inputmode="url" required maxlength="300" placeholder="https://your-shop.example"></section>
+<section class="q" data-q hidden><h1>Business category? <span class="muted">ক্যাটাগরি?</span></h1>
+<label for="category">Category</label><select id="category" name="category" required>
+<option value="">Choose one</option><option>ecommerce</option><option>fashion</option><option>food</option><option>resale</option><option>services</option><option>other</option></select></section>
+<section class="q" data-q hidden><h1>Which channels need support?</h1>
+<fieldset><legend>Channels · চ্যানেল</legend>
+<label class="check"><input type="checkbox" name="channels" value="web_widget"> Web widget</label>
+<label class="check"><input type="checkbox" name="channels" value="whatsapp"> WhatsApp</label>
+<label class="check"><input type="checkbox" name="channels" value="facebook"> Facebook</label>
+<label class="check"><input type="checkbox" name="channels" value="instagram"> Instagram</label>
+<label class="check"><input type="checkbox" name="channels" value="email"> Email</label>
+<label class="check"><input type="checkbox" name="channels" value="telegram"> Telegram</label></fieldset></section>
+<section class="q" data-q hidden><h1>Monthly support volume?</h1>
+<label for="volume">Conversations per month</label><select id="volume" name="volume" required>
+<option value="">Choose one</option><option>under-100</option><option>100-500</option><option>500-2000</option><option>2000-plus</option><option>not-sure</option></select></section>
+<section class="q" data-q hidden><h1>What questions repeat most? <span class="muted">কোন প্রশ্ন বারবার আসে?</span></h1>
+<label for="need">Repeated questions (optional)</label><textarea id="need" name="need" maxlength="1000" placeholder="Delivery charge, COD, return policy…"></textarea></section>
+<section class="q" data-q hidden><h1>How can we contact you?</h1>
+<label for="contactName">Your name</label><input id="contactName" name="contactName" autocomplete="name" required maxlength="120">
+<label for="contactEmail">Work email</label><input id="contactEmail" name="contactEmail" type="email" autocomplete="email" required maxlength="200">
+<label for="contactPhone">Phone / WhatsApp (optional)</label><input id="contactPhone" name="contactPhone" type="tel" autocomplete="tel" maxlength="32"></section>
+<section class="q" data-q hidden><h1>Consent · সম্মতি</h1>
+<p>We store this response to review onboarding and contact you about Assistant.bd. No pricing promise is made by this form.</p>
+<label class="check"><input type="checkbox" id="consent" name="consent" required> I agree to be contacted about Assistant.bd onboarding.</label></section>
+<input class="hp" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p id="form-error" class="error" aria-live="polite"></p>
+<div class="form-nav"><button class="btn alt" id="back" type="button">← Back</button>
+<button class="btn" id="next" type="button">OK ↵</button>
+<button class="btn" id="submit" type="submit" hidden>Submit · জমা দিন</button></div>
+<p class="muted">Press Enter to continue. একটা করে প্রশ্ন — mobile friendly.</p>
+</form>
+<section id="success" hidden><h1>Thank you · ধন্যবাদ ✅</h1>
+<p>Your response is stored. Onboarding will review your website and knowledge before anything goes live.</p>
+<p><a class="btn" href="/dashboard">Open dashboard</a> <a class="btn alt" href="/">Home</a></p></section>
+</main>
+<footer><div class="wrap"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></div></footer>
+<script src="/form.js"></script></body></html>

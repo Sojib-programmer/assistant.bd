@@ -49,15 +49,17 @@
     const headers = { "x-api-key": apiKey };
     const get = async (path) => { const r = await fetch(path, { headers }); if (!r.ok) throw new Error(path + " " + r.status); return r.json(); };
     try {
-      const [inbox, knowledge, analytics, due] = await Promise.all([
+      const [inbox, knowledge, analytics, due, responses] = await Promise.all([
         get("/api/inbox?businessId=" + encodeURIComponent(businessId)),
         get("/api/knowledge?businessId=" + encodeURIComponent(businessId)),
         get("/api/analytics?businessId=" + encodeURIComponent(businessId)),
         get("/api/followups/due?businessId=" + encodeURIComponent(businessId)),
+        get("/api/forms/responses?businessId=" + encodeURIComponent(businessId)),
       ]);
       renderList($("#inbox-body"), inbox.map((c) => c.customer + " · " + c.status + " · " + c.channel), "No conversations yet.");
       renderList($("#knowledge-body"), knowledge.map((k) => k.status + " · " + (k.title || k.sourceUrl || k.id)), "No knowledge yet. Review and approve before use.");
       $("#analytics-body").className = ""; $("#analytics-body").textContent = JSON.stringify(analytics, null, 2);
+      renderList($("#forms-body"), responses.map((r) => (r.answers?.business || "Business") + " · " + (r.answers?.category || "") + " · " + r.status + " · " + r.created_at), "No form responses yet. Share /form.");
       renderList($("#followups-body"), due.map((f) => f.preset + " · due " + f.dueAt), "No follow-ups due.");
       $("#settings-out").textContent = "Connected. Key kept in memory only.";
     } catch (e) { $("#settings-out").textContent = "Could not load private data (" + e.message + "). Pilot APIs may be fail-closed."; }

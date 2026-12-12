@@ -117,3 +117,51 @@ drop policy if exists audit_read on audit_log;
 create policy audit_read on audit_log for select using (public.is_business_member(business_id));
 drop policy if exists audit_insert on audit_log;
 create policy audit_insert on audit_log for insert with check (public.is_business_member(business_id));
+
+-- Least-privilege grants (RLS still governs authenticated access).
+-- Default privileges otherwise leave anon/authenticated with TRUNCATE and no DML.
+revoke all on businesses, business_members, api_keys, knowledge, conversations,
+  messages, followups, unanswered, audit_log from public, anon, authenticated, service_role;
+grant select, insert, update, delete on businesses, business_members, api_keys,
+  knowledge, conversations, messages, followups, unanswered to authenticated;
+grant select, insert on audit_log to authenticated; -- append-only for users
+grant select, insert, update, delete on businesses, business_members, api_keys,
+  knowledge, conversations, messages, followups, unanswered, audit_log to service_role;
+revoke all on function public.is_business_member(uuid) from public, anon;
+grant execute on function public.is_business_member(uuid) to authenticated, service_role;
+
+-- Form service (Typeform-style onboarding/demo forms), tenant-scoped.
+create table if not exists forms(
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references businesses(id) on delete cascade,
+  slug text not null check (slug ~ '^[a-z0-9][a-z0-9-]{0,63}$'),
+  title text not null default '',
+  status text not null default 'active' check (status in ('active','paused','archived')),
+  questions jsonb not null default '[]',
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
+  unique(business_id,slug));
+create table if not exists form_responses(
+  id uuid primary key default gen_random_uuid(),
+  business_id uuid not null references businesses(id) on delete cascade,
+  form_id uuid not null references forms(id) on delete cascade,
+  answers jsonb not null default '{}' check (pg_column_size(answers) <= 16384),
+  contact_name text not null default '' check (char_length(contact_name) <= 120),
+  contact_email text check (contact_email is null or char_length(contact_email) <= 200),
+  contact_phone text check (contact_phone is null or char_length(contact_phone) <= 32),
+  consent boolean not null default false,
+  language text not null default 'en' check (language in ('en','bn','banglish')),
+  status text not null default 'new' check (status in ('new','reviewed','archived')),
+  created_at timestamptz not null default now());
+create index if not exists idx_forms_business on forms(business_id,status);
+create index if not exists idx_form_responses_business on form_responses(business_id,created_at desc);
+alter table forms enable row level security;
+alter table form_responses enable row level security;
+drop policy if exists forms_member on forms;
+create policy forms_member on forms for all
+  using (public.is_business_member(business_id)) with check (public.is_business_member(business_id));
+drop policy if exists form_responses_member on form_responses;
+create policy form_responses_member on form_responses for all
+  using (public.is_business_member(business_id)) with check (public.is_business_member(business_id));
+revoke all on forms, form_responses from public, anon, authenticated, service_role;
+grant select, insert, update, delete on forms, form_responses to authenticated;
+grant select, insert, update, delete on forms, form_responses to service_role;

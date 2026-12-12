@@ -7,13 +7,13 @@
 <p class="muted">Support command center<br>সাপোর্ট কমান্ড সেন্টার</p>
 <nav aria-label="Dashboard">
 <a href="#overview">Home · হোম</a><a href="#command">Command · কমান্ড</a><a href="#inbox">Inbox · ইনবক্স</a>
-<a href="#knowledge">Knowledge approvals</a><a href="#templates">Templates</a><a href="#analytics">Analytics</a>
+<a href="#knowledge">Knowledge approvals</a><a href="#templates">Templates</a><a href="#forms">Forms · ফর্ম</a><a href="#analytics">Analytics</a>
 <a href="#followups">Tasks &amp; Follow-ups</a><a href="#settings">Settings</a><a href="/docs">Docs</a>
 </nav>
 <p class="pill">Pilot · fail-closed</p>
 </aside>
 <main class="wrap main" id="main"><h1>User dashboard · ড্যাশবোর্ড</h1>
-<p class="muted">Customized command-center patterns from my.assistant.bd, rebuilt for Assistant.bd support/sales. No fake data: sections stay empty until your business is onboarded and management APIs are enabled with your own API key. Supabase and Bedrock are flag-off; readiness is shown honestly below.</p>
+<p class="muted">Customized command-center patterns from my.assistant.bd, rebuilt for Assistant.bd support/sales. No fake data: sections stay empty until your business is onboarded and management APIs are enabled with your own API key. Persistence is live in Supabase; Bedrock is flag-off; readiness is shown honestly below.</p>
 <section id="command"><h2>Command · দ্রুত কাজ</h2>
 <label for="command-input">Jump to a workspace area</label>
 <input id="command-input" list="commands" placeholder="Type inbox, knowledge, templates, analytics, follow-ups, settings" autocomplete="off">
@@ -29,6 +29,7 @@
 <section id="inbox"><h2>Inbox · ইনবক্স</h2><div id="inbox-body" class="empty">No conversations loaded. Connect with your business ID and API key in Settings; the pilot API fails closed without them.</div></section>
 <section id="knowledge"><h2>Knowledge review · অনুমোদন</h2><p class="muted">Approval queue pattern: pending knowledge must be approved before the agent can answer from it. Denied or unapproved items never answer customers.</p><div id="knowledge-body" class="empty">No knowledge loaded.</div></section>
 <section id="templates"><h2>Templates</h2><div id="templates-body" class="empty">Loading mini templates…</div></section>
+<section id="forms"><h2>Forms &amp; responses · ফর্ম</h2><p class="muted">Typeform-style onboarding form: <a href="/form">/form</a>. Real responses only, tenant-scoped.</p><div id="forms-body" class="empty">No form responses loaded. Connect in Settings.</div></section>
 <section id="analytics"><h2>Analytics</h2><div id="analytics-body" class="empty">No metrics yet. Real conversations only — nothing is invented here.</div></section>
 <section id="followups"><h2>Tasks &amp; Follow-ups</h2><p class="muted">Task queue pattern with honest empty state. Presets: no reply 1h, no reply 24h, quote 3d, satisfaction 7d.</p><div id="followups-body" class="empty">No follow-ups scheduled.</div></section>
 <section id="settings"><h2>Settings / API key</h2>
