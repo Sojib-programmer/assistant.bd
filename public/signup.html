@@ -1,12 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Request access — Assistant.bd pilot</title><link rel="stylesheet" href="/styles.css"></head><body>
 <header><div class="wrap"><nav aria-label="Main"><a class="brand" href="/">Assistant.bd</a><a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/login">Log in</a></nav></div></header>
 <main class="wrap"><h1>Request pilot access</h1><section>
-<p class="muted">Pilot shell: this form does not submit or store data yet. It prepares your request details locally so onboarding can review your website and knowledge before anything goes live.</p>
-<form id="request-form"><label for="biz">Business name</label><input id="biz" autocomplete="organization" required>
-<label for="site">Business website</label><input id="site" type="url" placeholder="https://your-shop.example" required>
-<label for="email">Work email</label><input id="email" type="email" autocomplete="email" required>
-<label for="need">What support questions repeat most?</label><textarea id="need"></textarea>
-<button class="btn" type="submit">Prepare request</button></form>
+<p>Submit this request and it is stored for onboarding review, or use the one-question-at-a-time <a href="/form">onboarding form</a>. You can also <a href="https://lvmohgbzozovoarmvoqh.supabase.co/auth/v1/authorize?provider=google&amp;redirect_to=https%3A%2F%2Fassistant.bd%2Fdashboard">continue with Google</a>. Microsoft sign-in is pending setup.</p>
+<form id="request-form"><label for="biz">Business name</label><input id="biz" autocomplete="organization" required maxlength="120">
+<label for="site">Business website</label><input id="site" type="url" placeholder="https://your-shop.example" required maxlength="300">
+<label for="name">Your name</label><input id="name" autocomplete="name" required maxlength="120">
+<label for="email">Work email</label><input id="email" type="email" autocomplete="email" required maxlength="200">
+<label for="need">What support questions repeat most?</label><textarea id="need" maxlength="1000"></textarea>
+<label class="check"><input type="checkbox" id="consent" required> I agree to be contacted about Assistant.bd onboarding. We store this response for review.</label>
+<button class="btn" type="submit">Submit request · জমা দিন</button></form>
 <pre id="out" aria-live="polite"></pre></section></main>
 <footer><div class="wrap"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer>
 <script src="/app.js"></script></body></html>

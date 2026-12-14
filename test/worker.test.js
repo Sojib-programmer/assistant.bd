@@ -139,3 +139,30 @@ test("form submit persists tenant-scoped, consent/honeypot/validation", async ()
   assert.equal(listA.length, 1); assert.deepEqual(listB, []);
   assert.equal((await handleRequest(req(`/api/forms/responses?businessId=${BIZ_A}`), env, fetchImpl)).status, 401);
 });
+
+test("walkthrough: natural + Bangla grounded, Bangla fallback, real 404", async () => {
+  const { fetchImpl } = fakeDb();
+  // natural question matches via synonyms (delivery charge knowledge)
+  const nat = await (await handleRequest(req("/api/messages", { method: "POST",
+    body: { businessId: BIZ_A, text: "shipping cost koto?" } }), ENV, fetchImpl)).json();
+  assert.ok(nat.actions.includes("grounded_reply"), JSON.stringify(nat.actions));
+  // Bangla unknown -> Bangla fallback, stored unanswered
+  const bn = await (await handleRequest(req("/api/messages", { method: "POST",
+    body: { businessId: BIZ_A, text: "আপনাদের শোরুম কোথায় অবস্থিত?" } }), ENV, fetchImpl)).json();
+  assert.ok(bn.actions.includes("fallback_unanswered"));
+  assert.match(bn.messages.at(-1).text, /অনুমোদিত তথ্য/);
+  // Bangla handoff copy
+  const ho = await (await handleRequest(req("/api/messages", { method: "POST",
+    body: { businessId: BIZ_A, text: "মানুষের সঙ্গে কথা বলতে চাই" } }), ENV, fetchImpl)).json();
+  assert.ok(ho.actions.includes("handoff"));
+  assert.match(ho.messages.at(-1).text, /মানুষের কাছে/);
+  // real 404 with assets binding (SPA fallback would return 200 home)
+  const env = { ...ENV, ASSETS: { fetch: async (r) => new Response(
+    new URL(r.url).pathname === "/404.html" ? "Page not found" : "home", { status: 200 }) } };
+  const nf = await handleRequest(req("/nonexistent-xyz"), env, fetchImpl);
+  assert.equal(nf.status, 404); assert.match(await nf.text(), /not found/i);
+  const home = await handleRequest(req("/"), env, fetchImpl);
+  assert.equal(home.status, 200);
+  const meta = await (await handleRequest(req("/api/meta"), ENV, fetchImpl)).json();
+  assert.equal(meta.auth.google, "enabled"); assert.equal(meta.auth.microsoft, "pending_setup");
+});

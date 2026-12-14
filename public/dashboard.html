@@ -10,7 +10,7 @@
 <a href="#knowledge">Knowledge approvals</a><a href="#templates">Templates</a><a href="#forms">Forms · ফর্ম</a><a href="#analytics">Analytics</a>
 <a href="#followups">Tasks &amp; Follow-ups</a><a href="#settings">Settings</a><a href="/docs">Docs</a>
 </nav>
-<p class="pill">Pilot · fail-closed</p>
+<p class="pill">Pilot · persistence live · fail-closed APIs</p>
 </aside>
 <main class="wrap main" id="main"><h1>User dashboard · ড্যাশবোর্ড</h1>
 <p class="muted">Customized command-center patterns from my.assistant.bd, rebuilt for Assistant.bd support/sales. No fake data: sections stay empty until your business is onboarded and management APIs are enabled with your own API key. Persistence is live in Supabase; Bedrock is flag-off; readiness is shown honestly below.</p>
@@ -33,7 +33,7 @@
 <section id="analytics"><h2>Analytics</h2><div id="analytics-body" class="empty">No metrics yet. Real conversations only — nothing is invented here.</div></section>
 <section id="followups"><h2>Tasks &amp; Follow-ups</h2><p class="muted">Task queue pattern with honest empty state. Presets: no reply 1h, no reply 24h, quote 3d, satisfaction 7d.</p><div id="followups-body" class="empty">No follow-ups scheduled.</div></section>
 <section id="settings"><h2>Settings / API key</h2>
-<p class="muted">Your API key stays in this page’s memory only — it is not stored, shown, or sent anywhere except as the <code>x-api-key</code> header to Assistant.bd management APIs. Leave blank to stay fail-closed.</p>
+<ol class="steps"><li><a href="/login">Sign in with Google</a> (Microsoft pending).</li><li>Enter the business ID issued during onboarding.</li><li>Paste your API key and press Connect. It stays in this page’s memory only, is cleared from the box, and is never stored or shown.</li></ol><p class="muted">No business ID or key yet? Complete the <a href="/form">onboarding form</a> first. Leave blank to stay fail-closed.</p>
 <label for="businessId">Business ID</label><input id="businessId" autocomplete="off" placeholder="Issued during onboarding">
 <label for="apiKey">API key</label><input id="apiKey" type="password" autocomplete="off" placeholder="Never share this key">
 <button class="btn" id="connect" type="button">Connect</button> <button class="btn alt" id="disconnect" type="button">Disconnect</button>

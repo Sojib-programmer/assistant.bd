@@ -5,5 +5,5 @@
 <section><h2>Widget embed</h2><pre>&lt;script src="https://assistant.bd/widget.js" data-business="YOUR_BUSINESS_ID" data-api="https://assistant.bd"&gt;&lt;/script&gt;</pre>
 <p class="muted">Pilot: business IDs are issued during onboarding. Management APIs require an API key and fail closed without one.</p></section>
 <section><h2>API status</h2><p><a href="/health">/health</a> · <a href="/ready">/ready</a> · <a href="/api/meta">/api/meta</a> · <a href="/api/templates">/api/templates</a></p>
-<p>Supabase persistence and AWS Bedrock are flag-off until schema/RLS and IAM/cost proof exist.</p></section>
+<p>Supabase persistence is live (schema and row-level security proven); widget and form messages are stored tenant-scoped. AWS Bedrock remains flag-off until scoped IAM and cost-per-conversation proof exist. Google sign-in is enabled; Microsoft sign-in is pending setup.</p></section>
 </main><footer><div class="wrap"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer></body></html>

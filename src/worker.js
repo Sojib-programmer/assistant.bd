@@ -74,12 +74,41 @@ function makeDb(cfg,fetchImpl){
    try{await req("POST","audit_log","",{business_id:businessId,event,detail:safe});}catch{}},
  };}
 
-const STOP=new Set("the a an is are what how can i you your please tell me about for and or to of in on".split(" "));
+const STOP=new Set("the a an is are what how can i you your please tell me about for and or to of in on do does".split(" "));
+// Synonym/intent expansion so natural questions match approved knowledge
+// without inventing anything: matching only ever returns approved rows.
+const SYNONYMS={
+ delivery:["delivery","charge","shipping","courier","dhaka"],shipping:["delivery","charge","courier"],
+ charge:["charge","delivery","price","cost"],price:["price","cost","charge","taka"],cost:["cost","price","charge"],
+ dam:["price","cost","charge","taka"],"দাম":["price","cost","charge","taka"],koto:["price","cost","charge"],
+ cod:["cash","delivery","cod"],cash:["cash","delivery"],return:["return","refund","exchange"],
+ refund:["refund","return"],hours:["hours","open","opening"],open:["open","hours","opening"],
+ opening:["opening","hours","open"],support:["support","customer","help"],help:["help","support"],
+ service:["service","support","platform"],platform:["platform","support"],assistant:["assistant","support"],
+ human:["human","handoff"],agent:["agent","support","human"]};
 function searchApproved(items,query){
- const terms=String(query).toLowerCase().split(/[^a-z0-9\u0980-\u09FF]+/).filter(t=>t&&!STOP.has(t));
+ const raw=String(query).toLowerCase();
+ const base=raw.split(/[^a-z0-9\u0980-\u09FF]+/).filter(t=>t&&!STOP.has(t));
+ const terms=new Set(base);
+ for(const t of base)for(const syn of (SYNONYMS[t]||[]))terms.add(syn);
+ // "what do you do / who are you / ki koren" style intent -> about/service knowledge
+ if(/\b(what do you do|who are you|what is (this|assistant)|about you)\b/.test(raw)||/কী করেন|কি করেন|আপনি কে/.test(raw))
+  for(const t of ["assistant","support","platform","customer","knowledge","human"])terms.add(t);
  return items.filter(k=>k.status==="approved")
-  .map(k=>({k,score:terms.reduce((n,t)=>n+(k.text.toLowerCase().includes(t)?1:0)+((k.category||"").includes(t)?2:0),0)}))
+  .map(k=>{const hay=(k.text+" "+(k.title||"")).toLowerCase(),cat=(k.category||"").toLowerCase();
+   let score=0;for(const t of terms){if(hay.includes(t))score+=1;if(cat.includes(t))score+=2;}
+   return{k,score};})
   .filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.k);}
+const COPY={
+ en:{handoff:"Human handoff requested. A team member will follow up through the business channel.",
+     fallback:"I don't have approved information for that yet. I have saved your question for the team — please share contact details or ask for a human.",
+     source:"Source",approved:"approved knowledge"},
+ bn:{handoff:"মানুষের কাছে পাঠানো হয়েছে। টিমের একজন ব্যবসার চ্যানেলের মাধ্যমে যোগাযোগ করবেন।",
+     fallback:"এ বিষয়ে অনুমোদিত তথ্য এখনো আমার কাছে নেই। আপনার প্রশ্নটি টিমের জন্য সংরক্ষণ করা হয়েছে — যোগাযোগের তথ্য দিন অথবা মানুষের সঙ্গে কথা বলতে চান বলুন।",
+     source:"উৎস",approved:"অনুমোদিত তথ্য"},
+ banglish:{handoff:"Human handoff requested. Team er ekjon business channel diye follow up korben.",
+     fallback:"Ei bishoye approved information ekhono amar kache nei. Apnar proshno team er jonno save kora hoyeche — contact details din othoba human er sathe kotha bolte chan bolun.",
+     source:"Source",approved:"approved knowledge"}};
 
 export async function handleRequest(req,env={},fetchImpl=fetch){
  const cfg=configFromEnv(env);
@@ -116,12 +145,23 @@ export async function handleRequest(req,env={},fetchImpl=fetch){
     channels:CHANNELS,templates:TEMPLATES,
     integrations:[{id:"supabase",status:persistenceReady(cfg)?"live":"flag_off"},
                   {id:"aws_bedrock",status:"flag_off"}],
+    auth:{google:"enabled",microsoft:"pending_setup"},
     followupPresets:FOLLOWUP_PRESETS.map(p=>p.id)});
   if(u.pathname==="/api/templates"&&req.method==="GET")return J(TEMPLATES);
   if(!u.pathname.startsWith("/api/")){
    const mini=TEMPLATES.find(t=>t.subdomain===u.hostname);
    if(mini&&(u.pathname==="/"||u.pathname==="")&&env.ASSETS)
     return env.ASSETS.fetch(new Request(new URL("/"+mini.id+"/",u),req));
+   const KNOWN=new Set(["/","/features","/templates","/pricing","/docs","/help","/privacy","/terms",
+    "/contact","/login","/signup","/dashboard","/form","/styles.css","/app.js","/form.js","/widget.js",
+    "/favicon.ico","/robots.txt","/sitemap.xml"]);
+   const clean=u.pathname.replace(/\.html$/,"").replace(/\/$/,"")||"/";
+   const miniPath=TEMPLATES.some(t=>u.pathname===`/${t.id}`||u.pathname===`/${t.id}/`||u.pathname===`/${t.id}/index.html`);
+   if(!KNOWN.has(clean)&&!KNOWN.has(u.pathname)&&!miniPath){
+    if(env.ASSETS){const r=await env.ASSETS.fetch(new Request(new URL("/404.html",u),req));
+     const body=await r.text();
+     return new Response(body,{status:404,headers:{...HEADERS,"content-type":"text/html; charset=utf-8"}});}
+    return err(404,"not_found");}
    if(env.ASSETS)return env.ASSETS.fetch(req);
    return err(404,"not_found");}
   // API below requires live persistence; never fall back to memory in production.
@@ -156,10 +196,11 @@ export async function handleRequest(req,env={},fetchImpl=fetch){
      `select=*&${db.eq("id",b.conversationId)}&${db.eq("business_id",business.id)}&limit=1`);
     conv=rows?.[0]||null;
     if(!conv)return err(404,"conversation_not_found_for_tenant");}
-   const human=/human|agent|person|call me|manush|মানুষ|refund|money back|chargeback|taka ferot/i.test(text);
+   const lang=detectLanguage(text),copy=COPY[lang]||COPY.en;
+   const human=/human|agent|person|call me|manush|মানুষ|refund|money back|chargeback|taka ferot|ফেরত/i.test(text);
    if(!conv){
     const rows=await db.insert("conversations",{business_id:business.id,channel,customer,
-     status:human?"human_handoff":"open",priority:human?"high":"normal",language:detectLanguage(text)});
+     status:human?"human_handoff":"open",priority:human?"high":"normal",language:lang});
     conv=rows[0];}
    else if(human&&conv.status==="open"){
     const rows=await db.update("conversations",
@@ -169,18 +210,18 @@ export async function handleRequest(req,env={},fetchImpl=fetch){
    await db.insert("messages",{business_id:business.id,conversation_id:conv.id,sender:"customer",text});
    const actions=[];let reply=null;
    if(conv.status==="human_handoff"){actions.push("handoff");
-    reply="Human handoff requested. A team member will follow up through the business channel.";}
+    reply=copy.handoff;}
    else{
     const knowledge=await db.select("knowledge",
      `select=*&${db.eq("business_id",business.id)}&status=eq.approved&limit=200`);
     const hits=searchApproved(knowledge||[],text);
     if(hits.length){actions.push("grounded_reply");
-     reply=`${hits[0].text.slice(0,600)}\nSource: ${hits[0].source_url||hits[0].title||"approved knowledge"}`;
+     reply=`${hits[0].text.slice(0,600)}\n${copy.source}: ${hits[0].source_url||hits[0].title||copy.approved}`;
      await db.insert("messages",{business_id:business.id,conversation_id:conv.id,sender:"ai_agent",
       text:reply,sources:hits.map(h=>h.source_url||h.title||h.id)});}
     else{actions.push("fallback_unanswered");
      await db.insert("unanswered",{business_id:business.id,conversation_id:conv.id,question:text});
-     reply="I don't have approved information for that yet. I have saved your question for the team — please share contact details or ask for a human.";
+reply=copy.fallback;
      await db.insert("messages",{business_id:business.id,conversation_id:conv.id,sender:"ai_agent",text:reply});}}
    if(conv.status==="human_handoff")
     await db.insert("messages",{business_id:business.id,conversation_id:conv.id,sender:"system",text:reply});

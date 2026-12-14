@@ -5,10 +5,25 @@
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const form = $("#request-form");
-  if (form) form.addEventListener("submit", (e) => {
+  if (form) form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    $("#out").textContent = "Pilot shell: nothing was submitted or stored. Prepared request for " +
-      $("#biz").value + " (" + $("#site").value + "). Onboarding will review your website and knowledge before activation.";
+    const out = $("#out"), btn = form.querySelector("button[type=submit]");
+    if (!$("#consent").checked) { out.textContent = "Consent required to submit."; return; }
+    btn.disabled = true; out.textContent = "Submitting…";
+    try {
+      const r = await fetch("/api/forms/submit", { method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ slug: "onboarding", consent: true,
+          contactName: $("#name").value.trim(), contactEmail: $("#email").value.trim(),
+          answers: { business: $("#biz").value.trim(), website: $("#site").value.trim(),
+            category: "other", channels: ["web_widget"], volume: "not-sure",
+            need: $("#need").value.trim() } }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.stored) throw new Error(j.error || ("HTTP " + r.status));
+      out.textContent = "Thank you — request stored. Onboarding will review your website and knowledge before activation.";
+      form.reset();
+    } catch (ex) { out.textContent = "Could not submit (" + ex.message + "). Please try the onboarding form at /form."; }
+    btn.disabled = false;
   });
 
   if (!$("#status")) return;
@@ -34,18 +49,18 @@
         fetch("/api/templates").then((r) => r.json()).catch(() => []),
       ]);
       $("#status").className = "";
-      $("#status").innerHTML = "<p>Health: " + esc(health.ok ? "ok" : "unknown") + " · Mode: " + esc(health.mode || meta.pilot ? "pilot" : "local") +
-        " · Ready for production: " + esc(ready.ready ? "yes" : "no") + "</p>" +
+      $("#status").innerHTML = "<p>Health: " + esc(health.ok ? "ok" : "unknown") + " · Mode: " + esc(health.mode || (meta.pilot ? "pilot" : "local")) +
+         " · Persistence ready: " + esc(ready.ready ? "yes" : "no") + "</p>" +
         (ready.reason ? "<p class='muted'>" + esc(ready.reason) + "</p>" : "") +
-        "<p class='muted'>Channels/integrations are scaffolded until proven live.</p>";
+        "<p class='muted'>Google sign-in enabled · Microsoft pending · Bedrock flag-off. Channels beyond web widget are scaffolded until proven live.</p>";
       const list = Array.isArray(templates) ? templates : (meta.templates || []);
       renderList($("#templates-body"), list.map((t) => (t.subdomain || t.id) + " — " + (t.category || "mini template")),
         "No templates returned.");
-    } catch { $("#status").textContent = "Pilot status unavailable."; }
+    } catch { $("#status").textContent = "Status unavailable right now. Persistence and readiness can be checked at /ready."; }
   }
   async function loadPrivate() {
     const businessId = $("#businessId").value.trim();
-    if (!apiKey || !businessId) { $("#settings-out").textContent = "Fail-closed: enter business ID and API key to load private data."; return; }
+    if (!apiKey || !businessId) { $("#settings-out").textContent = "Step 2–3: enter your business ID and API key, then press Connect. No ID yet? Complete /form first."; return; }
     const headers = { "x-api-key": apiKey };
     const get = async (path) => { const r = await fetch(path, { headers }); if (!r.ok) throw new Error(path + " " + r.status); return r.json(); };
     try {

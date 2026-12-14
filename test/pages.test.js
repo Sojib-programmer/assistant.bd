@@ -40,3 +40,22 @@ test("server serves clean-url pages and css",async()=>{
   const js=await fetch(base+"/app.js");assert.equal(js.status,200);
  }finally{await new Promise(r=>server.close(r));}
 });
+
+test("walkthrough fixes: auth buttons, signup submit, stale claims gone, hidden CSS",()=>{
+ const login=fs.readFileSync("public/login.html","utf8");
+ assert.match(login,/Continue with Google/); assert.match(login,/provider=google/);
+ assert.match(login,/Microsoft — coming soon/); assert.match(login,/disabled/);
+ const signup=fs.readFileSync("public/signup.html","utf8");
+ assert.doesNotMatch(signup,/does not submit or store/); assert.match(signup,/id="consent"/);
+ const app=fs.readFileSync("public/app.js","utf8");
+ assert.match(app,/\/api\/forms\/submit/); assert.doesNotMatch(app,/nothing was submitted/);
+ for(const f of ["docs","privacy","help"]){
+  const html=fs.readFileSync(`public/${f}.html`,"utf8");
+  assert.doesNotMatch(html,/Supabase persistence and AWS Bedrock are flag-off|does not store your message|no approved knowledge loaded/,f);
+  assert.match(html,/persistence is live|approved knowledge|stored/i,f);
+ }
+ const css=fs.readFileSync("public/styles.css","utf8");
+ assert.match(css,/\[hidden\]\{display:none!important\}/);
+ assert.match(css,/\.sidebar \.pill\{color:#101828/);
+ assert.ok(fs.existsSync("public/404.html"));
+});

@@ -1,6 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log in — Assistant.bd pilot</title><link rel="stylesheet" href="/styles.css"></head><body>
 <header><div class="wrap"><nav aria-label="Main"><a class="brand" href="/">Assistant.bd</a><a href="/features">Features</a><a href="/dashboard">Dashboard</a><a href="/signup">Request access</a></nav></div></header>
 <main class="wrap"><h1>Log in · লগ ইন</h1><section>
-<p class="muted">Pilot shell: account login is not live yet. No password is collected on this page. Pilot businesses use the dashboard with their own API key, entered locally in the browser and never shown here.</p>
-<p><a class="btn" href="/dashboard">Open dashboard</a> <a class="btn alt" href="/signup">Request pilot access</a></p>
+<p>Sign in with Google through Supabase Auth. After sign-in you return to the dashboard. Pilot business data still needs your business ID and API key in Settings — Google sign-in alone does not unlock tenant data.</p>
+<div class="auth-grid">
+<a class="btn" href="https://lvmohgbzozovoarmvoqh.supabase.co/auth/v1/authorize?provider=google&amp;redirect_to=https%3A%2F%2Fassistant.bd%2Fdashboard">Continue with Google</a>
+<button class="btn alt" type="button" disabled aria-disabled="true">Microsoft — coming soon (setup pending)</button>
+</div>
+<p class="muted">Microsoft sign-in is not enabled yet; we will not pretend otherwise. No password is collected on this page.</p>
+<p><a href="/signup">Request pilot access</a> · <a href="/form">Onboarding form</a></p>
 </section></main><footer><div class="wrap"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer></body></html>
